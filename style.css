@@ -24,9 +24,21 @@ body {
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
 }
 
+.hero-image {
+  display: block;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 16px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
 h1 {
   margin: 0 0 8px;
   font-size: 1.8rem;
+  text-align: center;
 }
 
 .subtitle {
