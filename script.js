@@ -3,6 +3,8 @@ const alarmNameInput = document.getElementById('alarmName');
 const setAlarmBtn = document.getElementById('setAlarmBtn');
 const statusEl = document.getElementById('status');
 const alarmListEl = document.getElementById('alarmList');
+const alarmRingingCard = document.getElementById('alarmRingingCard');
+const stopAlarmBtn = document.getElementById('stopAlarmBtn');
 
 let alarms = [];
 let watcherId = null;
@@ -64,6 +66,18 @@ function playBeep() {
   ctx.close();
 }
 
+async function playAlarmNewsBriefing() {
+  try {
+    const data = await fetchRecentNews('IT', 3);
+    const items = data.items ?? [];
+    renderNewsBriefing(items);
+    speakBriefing(buildBriefingText(items));
+  } catch (error) {
+    // 실패 허용 원칙: 뉴스 브리핑 실패가 알람 핵심 동작을 막지 않도록 격리 처리
+    renderNewsBriefing([]);
+  }
+}
+
 function ringAlarm(alarm) {
   alarm.isActive = false;
   showStatus(`🔔 ${alarm.label} 알람이 울리고 있습니다!`);
@@ -74,6 +88,11 @@ function ringAlarm(alarm) {
 
   playBeep();
   updateAlarmList();
+
+  if (alarmRingingCard) {
+    alarmRingingCard.hidden = false;
+  }
+  playAlarmNewsBriefing();
 }
 
 function checkAlarms() {
@@ -119,6 +138,16 @@ setAlarmBtn.addEventListener('click', () => {
   startWatcher();
 });
 
+if (stopAlarmBtn) {
+  stopAlarmBtn.addEventListener('click', () => {
+    stopBriefing();
+    if (alarmRingingCard) {
+      alarmRingingCard.hidden = true;
+    }
+    showStatus('알람을 껐습니다.');
+  });
+}
+
 alarmListEl.addEventListener('click', (event) => {
   const button = event.target.closest('.remove-btn');
   if (!button) return;
@@ -131,3 +160,45 @@ alarmListEl.addEventListener('click', (event) => {
 
 updateAlarmList();
 startWatcher();
+
+const weatherResultEl = document.getElementById('weatherResult');
+const SEOUL_LAT = 37.5665;
+const SEOUL_LON = 126.9780;
+
+async function getWeather() {
+  const apiKey = typeof WEATHER_API_KEY !== 'undefined' ? WEATHER_API_KEY : '';
+  const lat = SEOUL_LAT;
+  const lon = SEOUL_LON;
+
+  if (!apiKey || apiKey === 'YOUR_OPENWEATHERMAP_API_KEY') {
+    weatherResultEl.textContent = 'config.example.js를 복사해 config.js를 만들고 API Key를 입력해주세요.';
+    return;
+  }
+
+  weatherResultEl.textContent = '날씨 조회 중...';
+
+  const url = `https://api.openweathermap.org/data/2.5/weather?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&appid=${encodeURIComponent(apiKey)}&units=metric&lang=kr`;
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (!response.ok) {
+      weatherResultEl.textContent = `조회 실패: ${data.message || response.status}`;
+      return;
+    }
+
+    const cityName = data.name || '알 수 없는 위치';
+    const description = data.weather?.[0]?.description ?? '';
+    const temp = data.main?.temp;
+    const feelsLike = data.main?.feels_like;
+    const humidity = data.main?.humidity;
+
+    weatherResultEl.textContent =
+      `${cityName}: ${description}, 기온 ${temp}°C (체감 ${feelsLike}°C), 습도 ${humidity}%`;
+  } catch (error) {
+    weatherResultEl.textContent = '날씨 정보를 가져오는 중 오류가 발생했습니다.';
+  }
+}
+
+getWeather();

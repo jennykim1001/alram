@@ -1,0 +1,59 @@
+#newsList {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.news-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.news-title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #f9fafb;
+}
+
+.news-description {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.news-pubdate {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.news-link {
+  font-size: 0.85rem;
+  color: #60a5fa;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.news-link:hover {
+  text-decoration: underline;
+}
+
+.news-retry-btn {
+  display: block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  color: #f9fafb;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+}

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>간단한 알람</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="news/news.css" />
   </head>
   <body>
     <main class="app">
@@ -28,12 +29,31 @@
 
       <section class="status" id="status">현재 대기 중입니다.</section>
 
+      <section class="card alarm-ringing-card" id="alarmRingingCard" hidden>
+        <h2>🔔 알람이 울리고 있습니다</h2>
+        <div id="newsBriefing"></div>
+        <button id="stopAlarmBtn">알람 끄기</button>
+      </section>
+
       <section class="card">
         <h2>설정된 알람</h2>
         <ul id="alarmList"></ul>
       </section>
+
+      <section class="card">
+        <h2>서울 날씨</h2>
+        <p class="status" id="weatherResult">날씨 조회 중...</p>
+      </section>
+
+      <section class="card">
+        <h2>최근뉴스</h2>
+        <button id="fetchNewsBtn">최근뉴스</button>
+        <p class="status" id="newsStatus" hidden></p>
+      </section>
     </main>
 
+    <script src="config.js"></script>
     <script src="script.js"></script>
+    <script src="news/news.js"></script>
   </body>
 </html>
